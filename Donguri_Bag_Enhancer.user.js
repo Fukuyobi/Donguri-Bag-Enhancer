@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Donguri Bag Enhancer
 // @namespace    https://donguri.5ch.io/
-// @version      14.8.1.0
+// @version      14.10.0.0
 // @description  5ちゃんねる「どんぐりシステム」の「アイテムバッグ」ページ機能改良スクリプト。
 // @author       Author: 福呼び草 / Assistant: ChatGPT（OpenAI）
 // @contributor  Suggested by: 'ID:YTtKPa4Z0'
@@ -35,7 +35,7 @@
   // ============================================================
   // スクリプト自身のバージョン（About 表示用）
   // ============================================================
-  const DBE_VERSION    = '14.8.1.0';
+  const DBE_VERSION    = '14.10.0.0';
 
   // ============================================================
   // 現在のどんぐりドメイン
@@ -598,8 +598,8 @@
   // レジストリ（武器）
   // ※現在イベント中として扱いたい装備には eventActive:true を付与してください
   // 例:
-  // ['装備名', { kana:'ソウビメイ', limited:true, eventActive:true }],
   // ['装備名', { kana:'ソウビメイ', category:'event' }],
+  // ['装備名', { kana:'ソウビメイ', limited:true, eventActive:true }],
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   // レジストリ（常設武器）
@@ -689,73 +689,98 @@
     ['アクエリアスの星注ぎ杖',     { kana:'アクエリアスノホシソソギツエ',     limited:true  }],
     ['パイシーズの双短剣',         { kana:'パイシーズノソウタンンケン',       limited:true  }],
     ['アクエリアスの星注ぎ杖',     { kana:'アクエリアスノホシソソギツエ',     limited:true  }],
+    ['いたずらりんご飴',           { kana:'イタズラリンゴアメ',               limited:true  }],
+    ['踊るひとだま',               { kana:'オドルヒトダマ',                   limited:true  }],
+    ['おばけキャンドル',           { kana:'オバケキャンドル',                 limited:true  }],
+    ['おやすみ三日月',             { kana:'オヤスミミカヅキ',                 limited:true  }],
+    ['ぐつぐつ魔法鍋',             { kana:'グツグツマホウナベ',               limited:true  }],
+    ['ひみつの魔法書',             { kana:'ヒミツノマホウショ',               limited:true  }],
   // レジストリ（イベント開催中の限定武器）
-    ['いたずらりんご飴',           { kana:'イタズラリンゴアメ',               limited:true, eventActive:true  }],
-    ['踊るひとだま',               { kana:'オドルヒトダマ',                   limited:true, eventActive:true  }],
-    ['おばけキャンドル',           { kana:'オバケキャンドル',                 limited:true, eventActive:true  }],
-    ['おやすみ三日月',             { kana:'オヤスミミカヅキ',                 limited:true, eventActive:true  }],
-    ['ぐつぐつ魔法鍋',             { kana:'グツグツマホウナベ',               limited:true, eventActive:true  }],
-    ['ひみつの魔法書',            { kana:'ヒミツノマホウショ',                limited:true, eventActive:true  }],
+    ['プレゼントパンチプレス',     { kana:'プレゼントパンチプレス',           limited:true, eventActive:true  }],
+    ['リボン巻きヨーヨー',         { kana:'リボンマキヨーヨー',               limited:true, eventActive:true  }],
+    ['ギフトタグホチキス',         { kana:'ギフトタグホチキス',               limited:true, eventActive:true  }],
+    ['ポンポン小包トング',         { kana:'ポンポンコヅツミトング',           limited:true, eventActive:true  }],
+    ['テープスケーター',           { kana:'テープスケーター',                 limited:true, eventActive:true  }],
+    ['クリスマス消印ハンドル',     { kana:'クリスマスケシインハンドル',       limited:true, eventActive:true  }],
+    ['ぜんまいリボン巻き',         { kana:'ゼンマイリボンマキ',               limited:true, eventActive:true  }],
+    ['スノードームクランク',       { kana:'スノードームクランク',             limited:true, eventActive:true  }],
+    ['紙の村の万華鏡',             { kana:'カミノムラノマンゲキョウ',         limited:true, eventActive:true  }],
+    ['雪ドーム風車',               { kana:'ユキドームフウシャ',               limited:true, eventActive:true  }],
+    ['ジンジャーブレッド煙突槌',   { kana:'ジンジャーブレッドエントツツチ',   limited:true, eventActive:true  }],
+    ['小さな町の潜望鏡',           { kana:'チイサナマチノセンボウキョウ',     limited:true, eventActive:true  }],
+    ['絵本劇場クランク',           { kana:'エホンゲキジョウクランク',         limited:true, eventActive:true  }],
+    ['紙吹雪の砂時計',             { kana:'カミフブキノスナドケイ',           limited:true, eventActive:true  }],
+    ['キャロルコンサーティーナ',   { kana:'キャロルコンサーティーナ',         limited:true, eventActive:true  }],
+    ['リボン木琴',                 { kana:'リボンモッキン',                   limited:true, eventActive:true  }],
+    ['ボタンカスタネット',         { kana:'ボタンカスタネット',               limited:true, eventActive:true  }],
+    ['紙のトランペット',           { kana:'カミノトランペット',               limited:true, eventActive:true  }],
+    ['リボン手回しオルガン',       { kana:'リボンテマワシオルガン',           limited:true, eventActive:true  }],
+    ['ポケット舞台の親指ピアノ',   { kana:'ポケットブタイノオヤユビピアノ',   limited:true, eventActive:true  }],
+    ['フィナーレの吹き戻し',       { kana:'フィナーレノフキモドシ',           limited:true, eventActive:true  }],
+    ['サンタへの封ろう',           { kana:'サンタヘノフウロウ',               limited:true, eventActive:true  }],
+    ['小さなプレゼントリフト',     { kana:'チイサナプレゼントリフト',         limited:true, eventActive:true  }],
+    ['紙の星の映写機',             { kana:'カミノホシノエイシャキ',           limited:true, eventActive:true  }],
+    ['クリスマス朝のプルタブ',     { kana:'クリスマスノアサノプルタブ',       limited:true, eventActive:true  }],
   ]);
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // レジストリ（防具）
   // ※現在イベント中として扱いたい装備には eventActive:true を付与してください
   // 例:
-  // ['装備名', { kana:'ソウビメイ', limited:true, eventActive:true }],
   // ['装備名', { kana:'ソウビメイ', category:'event' }],
+  // ['装備名', { kana:'ソウビメイ', limited:true, eventActive:true }],
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   // レジストリ（常設防具）
   const armorRegistry = new Map([
-    ['SPF50+',                     { kana:'SPF50プラス',                      limited:false }],
-    ['羽毛のマント',               { kana:'ウモウノマント',                   limited:false }],
-    ['割烹着',                     { kana:'カッポウギ',                       limited:false }],
-    ['木の鎧',                     { kana:'キノヨロイ',                       limited:false }],
-    ['硬化木の鎧',                 { kana:'コウカキノヨロイ',                 limited:false }],
-    ['座布団',                     { kana:'ザブトン',                         limited:false }],
-    ['たぬきの着ぐるみ',           { kana:'タヌキノキグルミ',                 limited:false }],
-    ['段ボールの鎧',               { kana:'ダンボールノヨロイ',               limited:false }],
-    ['デカすぎる兜',               { kana:'デカスギルカブト',                 limited:false }],
-    ['どんぐりかたびら',           { kana:'ドングリカタビラ',                 limited:false }],
-    ['葉っぱの鎧',                 { kana:'ハッパノヨロイ',                   limited:false }],
-    ['プチプチ巻き',               { kana:'プチプチマキ',                     limited:false }],
-    ['布団',                       { kana:'フトン',                           limited:false }],
-    ['防弾カバン',                 { kana:'ボウダンカバン',                   limited:false }],
+    ['SPF50+',                                   { kana:'SPF50プラス',                                      limited:false }],
+    ['羽毛のマント',                             { kana:'ウモウノマント',                                   limited:false }],
+    ['割烹着',                                   { kana:'カッポウギ',                                       limited:false }],
+    ['木の鎧',                                   { kana:'キノヨロイ',                                       limited:false }],
+    ['硬化木の鎧',                               { kana:'コウカキノヨロイ',                                 limited:false }],
+    ['座布団',                                   { kana:'ザブトン',                                         limited:false }],
+    ['たぬきの着ぐるみ',                         { kana:'タヌキノキグルミ',                                 limited:false }],
+    ['段ボールの鎧',                             { kana:'ダンボールノヨロイ',                               limited:false }],
+    ['デカすぎる兜',                             { kana:'デカスギルカブト',                                 limited:false }],
+    ['どんぐりかたびら',                         { kana:'ドングリカタビラ',                                 limited:false }],
+    ['葉っぱの鎧',                               { kana:'ハッパノヨロイ',                                   limited:false }],
+    ['プチプチ巻き',                             { kana:'プチプチマキ',                                     limited:false }],
+    ['布団',                                     { kana:'フトン',                                           limited:false }],
+    ['防弾カバン',                               { kana:'ボウダンカバン',                                   limited:false }],
   // レジストリ（限定防具）
-    ['セミの抜け殻',               { kana:'セミノヌケガラ',                   limited:true  }],
-    ['水着',                       { kana:'ミズギ',                           limited:true  }],
-    ['ゆかた',                     { kana:'ユカタ',                           limited:true  }],
-    ['ウサギの耳',                 { kana:'ウサギノミミ',                     limited:true  }],
-    ['ウサギの耳R',                { kana:'ウサギノミミR',                    limited:true  }],
-    ['猫耳カチューシャ',           { kana:'ネコミミカチューシャ',             limited:true  }],
-    ['ナイトロダッシュ',           { kana:'ナイトロダッシュ',                 limited:true  }],
-    ['ニトロダッシュ',             { kana:'ニトロダッシュ',                   limited:true  }],
-    ['トナカイの装',               { kana:'トナカイノヨソオイ',               limited:true  }],
-    ['パンプキン外殻',             { kana:'パンプキンガイガク',               limited:true  }],
-    ['墓蝋のヴェール',             { kana:'ハカロウノヴェール',               limited:true  }],
-    ['塩結界の外套',               { kana:'シオケッカイノガイトウ',           limited:true  }],
-    ['ミイラ包帯',                 { kana:'ミイラホウタイ',                   limited:true  }],
-    ['霜鬼のマント',               { kana:'ソウキのマント',                   limited:true  }],
-    ['鏡棺',                       { kana:'キョウカン',                       limited:true  }],
-    ['灯守の外套',                 { kana:'トウモリノガイトウ',               limited:true  }],
-    ['段ボールの鎧R',              { kana:'ダンボールノヨロイR',              limited:true  }],
-    ['プチプチ巻きR',              { kana:'プチプチマキR',                    limited:true  }],
-    ['葉っぱの鎧R',                { kana:'ハッパノヨロイR',                  limited:true  }],
-    ['木の鎧R',                    { kana:'キノヨロイR',                      limited:true  }],
-    ['SPF50+R',                    { kana:'SPF50プラスR',                     limited:true  }],
-    ['デカすぎる兜R',              { kana:'デカスギルカブトR',                limited:true  }],
-    ['どんぐりかたびらR',          { kana:'ドングリカタビラR',                limited:true  }],
-    ['氷霜のシュラウド',           { kana:'ヒョウソウノシュラウド',           limited:true  }],
-    ['雪崩の甲殻',                 { kana:'ナダレノコウカク',                 limited:true  }],
-    ['ツンドラ守護者の胴衣',       { kana:'ツンドラシュゴシャノドウイ',       limited:true  }],
-    ['極光の冠兜',                 { kana:'キョッコウノカンムリカブト',       limited:true  }],
-    ['月影の告白ゆかた',           { kana:'ツキカゲノコクハクユカタ',         limited:true  }],
-    ['乱れ桜の外套',               { kana:'ミダレザクラノガイトウ',           limited:true  }],
-    ['白薔薇の誓約鎧',             { kana:'シロバラノセイヤクヨロイ',         limited:true  }],
-    ['命護りの春司衣',             { kana:'イノチマモリノハルツカサキヌ',     limited:true  }],
-    ['不落城門の鉄岩鎧',           { kana:'フラクジョウモンノテツガンヨロイ', limited:true  }],
-    ['昭和残影の作業衣',           { kana:'ショウワザンエイノサギョウイ',     limited:true  }],
+    ['セミの抜け殻',                             { kana:'セミノヌケガラ',                                   limited:true  }],
+    ['水着',                                     { kana:'ミズギ',                                           limited:true  }],
+    ['ゆかた',                                   { kana:'ユカタ',                                           limited:true  }],
+    ['ウサギの耳',                               { kana:'ウサギノミミ',                                     limited:true  }],
+    ['ウサギの耳R',                              { kana:'ウサギノミミR',                                    limited:true  }],
+    ['猫耳カチューシャ',                         { kana:'ネコミミカチューシャ',                             limited:true  }],
+    ['ナイトロダッシュ',                         { kana:'ナイトロダッシュ',                                 limited:true  }],
+    ['ニトロダッシュ',                           { kana:'ニトロダッシュ',                                   limited:true  }],
+    ['トナカイの装',                             { kana:'トナカイノヨソオイ',                               limited:true  }],
+    ['パンプキン外殻',                           { kana:'パンプキンガイガク',                               limited:true  }],
+    ['墓蝋のヴェール',                           { kana:'ハカロウノヴェール',                               limited:true  }],
+    ['塩結界の外套',                             { kana:'シオケッカイノガイトウ',                           limited:true  }],
+    ['ミイラ包帯',                               { kana:'ミイラホウタイ',                                   limited:true  }],
+    ['霜鬼のマント',                             { kana:'ソウキのマント',                                   limited:true  }],
+    ['鏡棺',                                     { kana:'キョウカン',                                       limited:true  }],
+    ['灯守の外套',                               { kana:'トウモリノガイトウ',                               limited:true  }],
+    ['段ボールの鎧R',                            { kana:'ダンボールノヨロイR',                              limited:true  }],
+    ['プチプチ巻きR',                            { kana:'プチプチマキR',                                    limited:true  }],
+    ['葉っぱの鎧R',                              { kana:'ハッパノヨロイR',                                  limited:true  }],
+    ['木の鎧R',                                  { kana:'キノヨロイR',                                      limited:true  }],
+    ['SPF50+R',                                  { kana:'SPF50プラスR',                                     limited:true  }],
+    ['デカすぎる兜R',                            { kana:'デカスギルカブトR',                                limited:true  }],
+    ['どんぐりかたびらR',                        { kana:'ドングリカタビラR',                                limited:true  }],
+    ['氷霜のシュラウド',                         { kana:'ヒョウソウノシュラウド',                           limited:true  }],
+    ['雪崩の甲殻',                               { kana:'ナダレノコウカク',                                 limited:true  }],
+    ['ツンドラ守護者の胴衣',                     { kana:'ツンドラシュゴシャノドウイ',                       limited:true  }],
+    ['極光の冠兜',                               { kana:'キョッコウノカンムリカブト',                       limited:true  }],
+    ['月影の告白ゆかた',                         { kana:'ツキカゲノコクハクユカタ',                         limited:true  }],
+    ['乱れ桜の外套',                             { kana:'ミダレザクラノガイトウ',                           limited:true  }],
+    ['白薔薇の誓約鎧',                           { kana:'シロバラノセイヤクヨロイ',                         limited:true  }],
+    ['命護りの春司衣',                           { kana:'イノチマモリノハルツカサキヌ',                     limited:true  }],
+    ['不落城門の鉄岩鎧',                         { kana:'フラクジョウモンノテツガンヨロイ',                 limited:true  }],
+    ['昭和残影の作業衣',                         { kana:'ショウワザンエイノサギョウイ',                     limited:true  }],
     ['代表ユニフォームメキシコ',                 { kana:'ダイヒョウユニフォームメキシコ',                   limited:true  }],
     ['代表ユニフォームアメリカ',                 { kana:'ダイヒョウユニフォームアメリカ',                   limited:true  }],
     ['代表ユニフォーム日本',                     { kana:'ダイヒョウユニフォームニッポン',                   limited:true  }],
@@ -804,34 +829,59 @@
     ['代表ユニフォームスイス',                   { kana:'ダイヒョウユニフォームスイス',                     limited:true  }],
     ['代表ユニフォームトルコ',                   { kana:'ダイヒョウユニフォームトルコ',                     limited:true  }],
     ['代表ユニフォームカナダ',                   { kana:'ダイヒョウユニフォームカナダ',                     limited:true  }],
-    ['世界舞台の外套',                           { kana:'セカイブタイノマント',                             limited:true  }],
-    ['火守殻',                     { kana:'ヒモリカク',                       limited:true  }],
-    ['地護殻',                     { kana:'チゴカク',                         limited:true  }],
-    ['風纏殻',                     { kana:'フウテンカク',                     limited:true  }],
-    ['雷嵐殻',                     { kana:'ライランカク',                     limited:true  }],
-    ['水鏡殻',                     { kana:'スイキョウカク',                   limited:true  }],
-    ['氷晶殻',                     { kana:'ヒョウショウカク',                 limited:true  }],
-    ['光輝殻',                     { kana:'コウキカク',                       limited:true  }],
-    ['虚牢殻',                     { kana:'キョロウカク',                     limited:true  }],
-    ['月ねずみのポケット胴衣',     { kana:'ツキネズミノポケットドウイ',       limited:true  }],
-    ['もち牛の前掛け鎧',           { kana:'モチウシノマエカケヨロイ',         limited:true  }],
-    ['鈴虎の羽織',                 { kana:'スズトラノハオリ',                 limited:true  }],
-    ['月うさぎのケープ',           { kana:'ツキウサギノケープ',               limited:true  }],
-    ['ちび龍の雲衣',               { kana:'チビリュウノクモギヌ',             limited:true  }],
-    ['リボン蛇の着物',             { kana:'リボンヘビノキモノ',               limited:true  }],
-    ['星仔馬の乗衣',               { kana:'ホシコウマノジョウイ',             limited:true  }],
-    ['ふわ山羊のカーディガン',     { kana:'フワヤギノカーディガン',           limited:true  }],
-    ['桃猿のパーカー',             { kana:'モモザルノパーカー',               limited:true  }],
-    ['朝日ひよこの法被',           { kana:'アサヒヒヨコノハッピ',             limited:true  }],
-    ['忠犬こいぬの守衣',           { kana:'チュウケンコイヌノモリゴロモ',     limited:true  }],
-    ['お団子こぶたのポンチョ',     { kana:'オダンゴコブタノポンチョ',         limited:true  }],
+    ['世界舞台の外套',                           { kana:'セカイブタイノガイトウ',                           limited:true  }],
+    ['火守殻',                                   { kana:'ヒモリカク',                                       limited:true  }],
+    ['地護殻',                                   { kana:'チゴカク',                                         limited:true  }],
+    ['風纏殻',                                   { kana:'フウテンカク',                                     limited:true  }],
+    ['雷嵐殻',                                   { kana:'ライランカク',                                     limited:true  }],
+    ['水鏡殻',                                   { kana:'スイキョウカク',                                   limited:true  }],
+    ['氷晶殻',                                   { kana:'ヒョウショウカク',                                 limited:true  }],
+    ['光輝殻',                                   { kana:'コウキカク',                                       limited:true  }],
+    ['虚牢殻',                                   { kana:'キョロウカク',                                     limited:true  }],
+    ['月ねずみのポケット胴衣',                   { kana:'ツキネズミノポケットドウイ',                       limited:true  }],
+    ['もち牛の前掛け鎧',                         { kana:'モチウシノマエカケヨロイ',                         limited:true  }],
+    ['鈴虎の羽織',                               { kana:'スズトラノハオリ',                                 limited:true  }],
+    ['月うさぎのケープ',                         { kana:'ツキウサギノケープ',                               limited:true  }],
+    ['ちび龍の雲衣',                             { kana:'チビリュウノクモギヌ',                             limited:true  }],
+    ['リボン蛇の着物',                           { kana:'リボンヘビノキモノ',                               limited:true  }],
+    ['星仔馬の乗衣',                             { kana:'ホシコウマノジョウイ',                             limited:true  }],
+    ['ふわ山羊のカーディガン',                   { kana:'フワヤギノカーディガン',                           limited:true  }],
+    ['桃猿のパーカー',                           { kana:'モモザルノパーカー',                               limited:true  }],
+    ['朝日ひよこの法被',                         { kana:'アサヒヒヨコノハッピ',                             limited:true  }],
+    ['忠犬こいぬの守衣',                         { kana:'チュウケンコイヌノモリゴロモ',                     limited:true  }],
+    ['お団子こぶたのポンチョ',                   { kana:'オダンゴコブタノポンチョ',                         limited:true  }],
+    ['おばけのケープ',                           { kana:'オバケノケープ',                                   limited:true  }],
+    ['かかしの衣装',                             { kana:'カカシノイショウ',                                 limited:true  }],
+    ['キャンディコーンの着ぐるみ',               { kana:'キャンディコーンノキグルミ',                       limited:true  }],
+    ['ゾンビの着ぐるみ',                         { kana:'ゾンビノキグルミ',                                 limited:true  }],
+    ['魔女のドレス',                             { kana:'マジョノドレス',                                   limited:true  }],
+    ['魔法使いのローブ',                         { kana:'マホウツカイノローブ',                             limited:true  }],
   // レジストリ（イベント開催中の限定防具）
-    ['おばけのケープ',             { kana:'オバケノケープ',                   limited:true, eventActive:true  }],
-    ['かかしの衣装',               { kana:'カカシノイショウ',                 limited:true, eventActive:true  }],
-    ['キャンディコーンの着ぐるみ', { kana:'キャンディコーンノキグルミ',       limited:true, eventActive:true  }],
-    ['ゾンビの着ぐるみ',           { kana:'ゾンビノキグルミ',                 limited:true, eventActive:true  }],
-    ['魔女のドレス',               { kana:'マジョノドレス',                   limited:true, eventActive:true  }],
-    ['魔法使いのローブ',           { kana:'マホウツカイノローブ',             limited:true, eventActive:true  }],
+    ['小さなプレゼントリフト',                   { kana:'チイサナプレゼントリフト',                         limited:true, eventActive:true  }],
+    ['ラッピング机のエプロン',                   { kana:'ラッピングヅクエノエプロン',                       limited:true, eventActive:true  }],
+    ['波形リボンベスト',                         { kana:'ナミガタリボンベスト',                             limited:true, eventActive:true  }],
+    ['入れ子プレゼント胸当て',                   { kana:'イレコプレゼントムネアテ',                         limited:true, eventActive:true  }],
+    ['くるくるリボン帯',                         { kana:'クルクルリボンオビ',                               limited:true, eventActive:true  }],
+    ['折りたたみ配達かばん',                     { kana:'オリタタミハイタツカバン',                         limited:true, eventActive:true  }],
+    ['折り紙小包ドレス',                         { kana:'オリガミコヅツミドレス',                           limited:true, eventActive:true  }],
+    ['出窓のボレロ',                             { kana:'デマドノボレロ',                                   limited:true, eventActive:true  }],
+    ['ランタン窓のタバード',                     { kana:'ランタンマドノタバード',                           limited:true, eventActive:true  }],
+    ['メリーゴーラウンドのジャンパースカート',   { kana:'メリーゴーラウンドノジャンパースカート',           limited:true, eventActive:true  }],
+    ['ドールハウスれんがベスト',                 { kana:'ドールハウスレンガベスト',                         limited:true, eventActive:true  }],
+    ['小さな橋のマント',                         { kana:'チイサナハシノマント',                             limited:true, eventActive:true  }],
+    ['灯る窓のキルト',                           { kana:'トモルマドノキルト',                               limited:true, eventActive:true  }],
+    ['ポケット村のオーバーオール',               { kana:'ポケットムラノオーバーオール',                     limited:true, eventActive:true  }],
+    ['演奏会プログラムのケープ',                 { kana:'エンソウカイノプログラムノケープ',                 limited:true, eventActive:true  }],
+    ['三節の聖歌隊コート',                       { kana:'サンセツノセイカタイコート',                       limited:true, eventActive:true  }],
+    ['譜面台のタバード',                         { kana:'フメンダイノタバード',                             limited:true, eventActive:true  }],
+    ['おもちゃ劇場のカーテンドレス',             { kana:'オモチャゲキジョウノカーテンドレス',               limited:true, eventActive:true  }],
+    ['指揮者の回転ベスト',                       { kana:'シキシャノカイテンベスト',                         limited:true, eventActive:true  }],
+    ['折りたたみ聖歌隊スクリーン',               { kana:'オリタタミセイカタイスクリーン',                   limited:true, eventActive:true  }],
+    ['楽屋口の燕尾服',                           { kana:'ガクヤグチノエンビフク',                           limited:true, eventActive:true  }],
+    ['願いの郵便箱エプロン',                     { kana:'ネガイノユウビンバコエプロン',                     limited:true, eventActive:true  }],
+    ['返信封筒ジャケット',                       { kana:'ヘンシンフウトウジャケット',                       limited:true, eventActive:true  }],
+    ['ありがとうタグの胴衣',                     { kana:'アリガトウタグノドウイ',                           limited:true, eventActive:true  }],
+    ['クリスマス帰宅の玄関コート',               { kana:'クリスマスキタクノゲンカンコート',                 limited:true, eventActive:true  }],
   ]);
 
   // ============================================================
@@ -18627,6 +18677,20 @@ const headerCellCountBeforeRemove = trh && trh.cells ? trh.cells.length : -1;
               table.dataset.dbeNamePick = picked;
             }
             applyFilter();
+
+            // 〓〓〓 同名アイテム抽出後：テーブルタイトルを画面上端へ 〓〓〓
+            // 抽出解除時はスクロールを行わない。
+            if (table.dataset.dbeNamePick &&
+                (table.id === 'weaponTable' || table.id === 'armorTable')){
+              const title = document.getElementById(titleMap[table.id]);
+              if (title){
+                title.scrollIntoView({
+                  behavior: 'instant',
+                  block: 'start',
+                  inline: 'nearest'
+                });
+              }
+            }
           }catch(_){}
         }, {passive:false});
       }
